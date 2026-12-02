@@ -1,0 +1,85 @@
+services:
+  plc:
+    build: ./plc
+    container_name: plc
+    ports:
+      - "127.0.0.1:5020:502"   # host access for Lane C tank_sim.py (host -> PLC)
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/plc.crt:/certs/plc.crt:ro
+      - ./certs/plc.key:/certs/plc.key:ro
+    networks:
+      cpslab:
+        ipv4_address: 172.30.0.20
+    restart: unless-stopped
+
+  hmi:
+    build: ./hmi
+    container_name: hmi
+    environment:
+      - PLC_HOST=172.30.0.20
+      - SECURE=${SECURE:-0}
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/hmi.crt:/certs/hmi.crt:ro
+      - ./certs/hmi.key:/certs/hmi.key:ro
+    depends_on:
+      - plc
+    networks:
+      cpslab:
+        ipv4_address: 172.30.0.10
+    restart: unless-stopped
+
+  attacker:
+    build: ./attacker
+    container_name: attacker
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      - net.ipv4.ip_forward=1   # forwarding ON so the MitM is transparent (can't be toggled at runtime: /proc/sys is read-only in the container)
+    volumes:
+      - ./attacker/scripts:/scripts
+    networks:
+      cpslab:
+        ipv4_address: 172.30.0.66
+    command: sleep infinity
+
+  monitor:
+    build: ./monitor
+    container_name: monitor
+    cap_add:
+      - NET_RAW
+    volumes:
+      - ./monitor/scripts:/scripts
+    networks:
+      cpslab:
+        ipv4_address: 172.30.0.30
+    command: sleep infinity
+
+  dashboard:
+    build: ./dashboard
+    container_name: dashboard
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - PLC_HOST=host.docker.internal
+      - PLC_PORT=5020
+      - EVIDENCE_DIR=/evidence
+      - TANK_SIM_DIR=/ali
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./dashboard:/app
+      - //var/run/docker.sock:/var/run/docker.sock
+      - ./simulation:/ali:ro
+      - ./evidence:/evidence
+    restart: unless-stopped
+
+networks:
+  cpslab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.1

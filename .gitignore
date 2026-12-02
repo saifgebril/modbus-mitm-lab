@@ -1,0 +1,48 @@
+# --- Python ---
+__pycache__/
+*.pyc
+
+# --- backups / rollback copies (local only) ---
+*.bak
+
+# --- internal planning & build specs (NOT part of the submission) ---
+PLAN.md
+EXECUTION_PLAN.md
+**/SPEC_*.md
+dashboard/FRONTEND_SPEC.md
+
+# --- secrets: never publish private keys, even lab ones ---
+# Regenerate locally with certs/gen_certs.py (see certs/README.md).
+certs/*.key
+
+# --- OS / editor cruft ---
+Thumbs.db
+.DS_Store
+.vscode/
+
+# --- heavy raw run logs (keep RESULTS.md + figures, drop bulky captures) ---
+experiments/tls_eval/results/runA/
+experiments/tls_eval/results/runB/
+experiments/tls_eval/results/runB_pass1_startup_artifact/
+experiments/tls_eval/results/_cc_raw.txt
+
+# --- local-only working folders (not for submission) ---
+_trash/
+slides/gui_screenshots/
+image.png
+checkup_evidence.txt
+
+# playwright test artifacts
+.playwright-mcp/
+gui_*.png
+
+# final deliverables — Ali & Yassin push these, not in the code repo
+pptrender/
+
+Raw_Test_Screenshots/
+pptrender/
+
+# Office lock/temp files
+~$*
+# internal presentation handout (working notes, not repo content)
+slides/PPT_Handout_for_Yassin.md

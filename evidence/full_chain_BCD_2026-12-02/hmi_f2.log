@@ -1,0 +1,183 @@
+[12:49:50] READ  level=146 valve=1 pump=0 setpoint=80
+[12:49:50] WRITE valve_cmd<-1 setpoint<-80
+[12:49:52] READ  level=154 valve=1 pump=0 setpoint=80
+[12:49:52] WRITE valve_cmd<-0 setpoint<-80
+[12:49:54] READ  level=162 valve=1 pump=0 setpoint=80
+[12:49:54] WRITE valve_cmd<-1 setpoint<-80
+[12:49:56] READ  level=170 valve=1 pump=0 setpoint=80
+[12:49:56] WRITE valve_cmd<-0 setpoint<-80
+[12:49:58] READ  level=178 valve=1 pump=0 setpoint=80
+[12:49:58] WRITE valve_cmd<-1 setpoint<-80
+[12:50:00] READ  level=186 valve=1 pump=0 setpoint=80
+[12:50:00] WRITE valve_cmd<-0 setpoint<-80
+[12:50:02] READ  level=194 valve=1 pump=0 setpoint=80
+[12:50:02] WRITE valve_cmd<-1 setpoint<-80
+[12:50:04] READ  level=202 valve=1 pump=0 setpoint=80
+[12:50:04] WRITE valve_cmd<-0 setpoint<-80
+[12:50:06] READ  level=210 valve=1 pump=0 setpoint=80
+[12:50:06] WRITE valve_cmd<-1 setpoint<-80
+[12:50:08] READ  level=218 valve=1 pump=0 setpoint=80
+[12:50:08] WRITE valve_cmd<-0 setpoint<-80
+[12:50:10] READ  level=226 valve=1 pump=0 setpoint=80
+[12:50:10] WRITE valve_cmd<-1 setpoint<-80
+[12:50:12] READ  level=234 valve=1 pump=0 setpoint=80
+[12:50:12] WRITE valve_cmd<-0 setpoint<-80
+[12:50:14] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:14] WRITE valve_cmd<-1 setpoint<-80
+[12:50:16] READ  level=234 valve=1 pump=0 setpoint=80
+[12:50:16] WRITE valve_cmd<-0 setpoint<-80
+[12:50:18] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:18] WRITE valve_cmd<-1 setpoint<-80
+[12:50:20] READ  level=234 valve=1 pump=0 setpoint=80
+[12:50:20] WRITE valve_cmd<-0 setpoint<-80
+[12:50:22] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:22] WRITE valve_cmd<-1 setpoint<-80
+[12:50:24] READ  level=234 valve=1 pump=0 setpoint=80
+[12:50:24] WRITE valve_cmd<-0 setpoint<-80
+[12:50:26] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:26] WRITE valve_cmd<-1 setpoint<-80
+[12:50:28] READ  level=234 valve=1 pump=0 setpoint=80
+[12:50:28] WRITE valve_cmd<-0 setpoint<-80
+[12:50:30] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:30] WRITE valve_cmd<-1 setpoint<-80
+[12:50:32] READ  level=234 valve=1 pump=0 setpoint=80
+[12:50:32] WRITE valve_cmd<-0 setpoint<-80
+[12:50:34] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:34] WRITE valve_cmd<-1 setpoint<-80
+[12:50:36] READ  level=226 valve=1 pump=0 setpoint=80
+[12:50:36] WRITE valve_cmd<-0 setpoint<-80
+[12:50:38] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:38] WRITE valve_cmd<-1 setpoint<-80
+[12:50:40] READ  level=226 valve=1 pump=0 setpoint=80
+[12:50:40] WRITE valve_cmd<-0 setpoint<-80
+[12:50:42] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:42] WRITE valve_cmd<-1 setpoint<-80
+[12:50:44] READ  level=226 valve=1 pump=0 setpoint=80
+[12:50:44] WRITE valve_cmd<-0 setpoint<-80
+[12:50:46] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:46] WRITE valve_cmd<-1 setpoint<-80
+[12:50:48] READ  level=226 valve=1 pump=0 setpoint=80
+[12:50:48] WRITE valve_cmd<-0 setpoint<-80
+[12:50:50] READ  level=226 valve=0 pump=0 setpoint=80
+[12:50:50] WRITE valve_cmd<-1 setpoint<-80
+[12:50:52] HMI read error: Modbus Error: [Input/Output] Modbus Error: [Connection] ModbusTcpClient 172.30.0.20:502: Connection unexpectedly closed 0.000 seconds into read of 8 bytes without response from slave before it closed connection; reconnecting
+[12:50:52] HMI connected to PLC 172.30.0.20:502
+[12:50:52] READ  level=50 valve=0 pump=0 setpoint=80
+[12:50:52] WRITE valve_cmd<-0 setpoint<-80
+[12:50:54] READ  level=50 valve=0 pump=0 setpoint=80
+[12:50:54] WRITE valve_cmd<-1 setpoint<-80
+[12:50:56] HMI connected to PLC 172.30.0.20:502
+[12:50:56] READ  level=50 valve=1 pump=0 setpoint=80
+[12:50:56] WRITE valve_cmd<-1 setpoint<-80
+[12:50:58] READ  level=50 valve=1 pump=0 setpoint=80
+[12:50:58] WRITE valve_cmd<-0 setpoint<-80
+[12:51:00] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:00] WRITE valve_cmd<-1 setpoint<-80
+[12:51:02] READ  level=50 valve=1 pump=0 setpoint=80
+[12:51:02] WRITE valve_cmd<-0 setpoint<-80
+[12:51:04] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:04] WRITE valve_cmd<-1 setpoint<-80
+[12:51:06] READ  level=58 valve=1 pump=0 setpoint=80
+[12:51:06] WRITE valve_cmd<-0 setpoint<-80
+[12:51:08] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:08] WRITE valve_cmd<-1 setpoint<-80
+[12:51:10] READ  level=58 valve=1 pump=0 setpoint=80
+[12:51:10] WRITE valve_cmd<-0 setpoint<-80
+[12:51:12] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:12] WRITE valve_cmd<-1 setpoint<-80
+[12:51:14] READ  level=58 valve=1 pump=0 setpoint=80
+[12:51:14] WRITE valve_cmd<-0 setpoint<-80
+[12:51:16] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:16] WRITE valve_cmd<-1 setpoint<-80
+[12:51:18] READ  level=58 valve=1 pump=0 setpoint=80
+[12:51:18] WRITE valve_cmd<-0 setpoint<-80
+[12:51:20] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:20] WRITE valve_cmd<-1 setpoint<-80
+[12:51:22] READ  level=58 valve=1 pump=0 setpoint=80
+[12:51:22] WRITE valve_cmd<-0 setpoint<-80
+[12:51:24] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:24] WRITE valve_cmd<-1 setpoint<-80
+[12:51:26] READ  level=58 valve=1 pump=0 setpoint=80
+[12:51:26] WRITE valve_cmd<-0 setpoint<-80
+[12:51:28] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:28] WRITE valve_cmd<-1 setpoint<-80
+[12:51:30] READ  level=58 valve=1 pump=0 setpoint=80
+[12:51:30] WRITE valve_cmd<-0 setpoint<-80
+[12:51:32] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:32] WRITE valve_cmd<-1 setpoint<-80
+[12:51:34] READ  level=58 valve=1 pump=0 setpoint=80
+[12:51:34] WRITE valve_cmd<-0 setpoint<-80
+[12:51:36] READ  level=50 valve=0 pump=0 setpoint=80
+[12:51:36] WRITE valve_cmd<-1 setpoint<-80
+[12:51:38] READ  level=58 valve=1 pump=0 setpoint=80
+[12:51:38] WRITE valve_cmd<-0 setpoint<-80
+[12:51:40] READ  level=66 valve=1 pump=0 setpoint=80
+[12:51:40] WRITE valve_cmd<-1 setpoint<-80
+[12:51:42] READ  level=74 valve=1 pump=0 setpoint=80
+[12:51:42] WRITE valve_cmd<-0 setpoint<-80
+[12:51:44] READ  level=82 valve=1 pump=0 setpoint=80
+[12:51:44] WRITE valve_cmd<-1 setpoint<-80
+[12:51:46] READ  level=90 valve=1 pump=0 setpoint=80
+[12:51:46] WRITE valve_cmd<-0 setpoint<-80
+[12:51:48] READ  level=98 valve=1 pump=0 setpoint=80
+[12:51:48] WRITE valve_cmd<-1 setpoint<-80
+[12:51:50] READ  level=106 valve=1 pump=0 setpoint=80
+[12:51:50] WRITE valve_cmd<-0 setpoint<-80
+[12:51:52] READ  level=114 valve=1 pump=0 setpoint=80
+[12:51:52] WRITE valve_cmd<-1 setpoint<-80
+[12:51:54] READ  level=122 valve=1 pump=0 setpoint=80
+[12:51:54] WRITE valve_cmd<-0 setpoint<-80
+[12:51:56] READ  level=130 valve=1 pump=0 setpoint=80
+[12:51:56] WRITE valve_cmd<-1 setpoint<-80
+[12:51:58] READ  level=138 valve=1 pump=0 setpoint=80
+[12:51:58] WRITE valve_cmd<-0 setpoint<-80
+[12:52:00] READ  level=146 valve=1 pump=0 setpoint=80
+[12:52:00] WRITE valve_cmd<-1 setpoint<-80
+[12:52:02] READ  level=154 valve=1 pump=0 setpoint=80
+[12:52:02] WRITE valve_cmd<-0 setpoint<-80
+[12:52:04] READ  level=162 valve=1 pump=0 setpoint=80
+[12:52:04] WRITE valve_cmd<-1 setpoint<-80
+[12:52:06] READ  level=170 valve=1 pump=0 setpoint=80
+[12:52:06] WRITE valve_cmd<-0 setpoint<-80
+[12:52:08] READ  level=178 valve=1 pump=0 setpoint=80
+[12:52:08] WRITE valve_cmd<-1 setpoint<-80
+[12:52:10] READ  level=186 valve=1 pump=0 setpoint=80
+[12:52:10] WRITE valve_cmd<-0 setpoint<-80
+[12:52:12] READ  level=194 valve=1 pump=0 setpoint=80
+[12:52:12] WRITE valve_cmd<-1 setpoint<-80
+[12:52:14] READ  level=202 valve=1 pump=0 setpoint=80
+[12:52:14] WRITE valve_cmd<-0 setpoint<-80
+[12:52:16] READ  level=210 valve=1 pump=0 setpoint=80
+[12:52:16] WRITE valve_cmd<-1 setpoint<-80
+[12:52:18] READ  level=218 valve=1 pump=0 setpoint=80
+[12:52:18] WRITE valve_cmd<-0 setpoint<-80
+[12:52:20] READ  level=226 valve=1 pump=0 setpoint=80
+[12:52:20] WRITE valve_cmd<-1 setpoint<-80
+[12:52:22] READ  level=234 valve=1 pump=0 setpoint=80
+[12:52:22] WRITE valve_cmd<-0 setpoint<-80
+[12:52:24] READ  level=226 valve=0 pump=0 setpoint=80
+[12:52:24] WRITE valve_cmd<-1 setpoint<-80
+[12:52:26] READ  level=234 valve=1 pump=0 setpoint=80
+[12:52:26] WRITE valve_cmd<-0 setpoint<-80
+[12:52:28] READ  level=226 valve=0 pump=0 setpoint=80
+[12:52:28] WRITE valve_cmd<-1 setpoint<-80
+[12:52:30] READ  level=234 valve=1 pump=0 setpoint=80
+[12:52:30] WRITE valve_cmd<-0 setpoint<-80
+[12:52:32] READ  level=226 valve=0 pump=0 setpoint=80
+[12:52:32] WRITE valve_cmd<-1 setpoint<-80
+[12:52:34] READ  level=234 valve=1 pump=0 setpoint=80
+[12:52:34] WRITE valve_cmd<-0 setpoint<-80
+[12:52:36] READ  level=226 valve=0 pump=0 setpoint=80
+[12:52:36] WRITE valve_cmd<-1 setpoint<-80
+[12:52:38] READ  level=234 valve=1 pump=0 setpoint=80
+[12:52:38] WRITE valve_cmd<-0 setpoint<-80
+[12:52:40] READ  level=226 valve=0 pump=0 setpoint=80
+[12:52:40] WRITE valve_cmd<-1 setpoint<-80
+[12:52:42] READ  level=234 valve=1 pump=0 setpoint=80
+[12:52:42] WRITE valve_cmd<-0 setpoint<-80
+[12:52:44] READ  level=226 valve=0 pump=0 setpoint=80
+[12:52:44] WRITE valve_cmd<-1 setpoint<-80
+[12:52:46] READ  level=226 valve=1 pump=0 setpoint=80
+[12:52:46] WRITE valve_cmd<-0 setpoint<-80
+[12:52:48] READ  level=226 valve=0 pump=0 setpoint=80
+[12:52:48] WRITE valve_cmd<-1 setpoint<-80

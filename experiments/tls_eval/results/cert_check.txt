@@ -1,0 +1,57 @@
+Certificate enforcement check - 2026-12-02 15:25:19 - from monitor container (172.30.0.30) to PLC 172.30.0.20:802
+
+Commands (Git Bash, MSYS_NO_PATHCONV=1; ca.key never copied):
+  docker exec monitor mkdir -p /tmp/c
+  for f in ca.crt hmi.crt hmi.key rogue.crt rogue.key; do docker cp certs/$f monitor:/tmp/c/$f; done
+  docker exec -i monitor python3 -I - < <inline script below>
+
+Inline script (Python ssl module only; verifies the PLC against ca.crt, hostname=172.30.0.20):
+    import socket, ssl
+    HOST, PORT = "172.30.0.20", 802
+    def probe(label, cert=None, key=None):
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+        ctx.load_verify_locations("/tmp/c/ca.crt")
+        if cert:
+            ctx.load_cert_chain(cert, key)
+        print(f"--- {label}")
+        try:
+            s = socket.create_connection((HOST, PORT), timeout=5)
+            t = ctx.wrap_socket(s, server_hostname=HOST)
+            print(f"handshake completed: {t.version()} {t.cipher()[0]}; peer subject={t.getpeercert()['subject']}")
+            t.settimeout(2)
+            try:
+                d = t.recv(1)
+                print(f"post-handshake recv -> {d!r}")
+                print("RESULT: REJECTED (server closed after handshake)" if d == b"" else "RESULT: ACCEPTED")
+            except socket.timeout:
+                print("post-handshake recv -> timeout (session stays open, server waits for a request)")
+                print("RESULT: ACCEPTED")
+            except (ssl.SSLError, ConnectionError, OSError) as e:
+                print(f"post-handshake recv -> {type(e).__name__}: {e}")
+                print("RESULT: REJECTED (alert/reset after handshake)")
+            t.close()
+        except (ssl.SSLError, ConnectionError, OSError) as e:
+            print(f"handshake failed -> {type(e).__name__}: {e}")
+            print("RESULT: REJECTED")
+    probe("a) no client certificate")
+    probe("b) rogue.crt/rogue.key (self-signed, not CA-signed)", "/tmp/c/rogue.crt", "/tmp/c/rogue.key")
+    probe("c) hmi.crt/hmi.key (CA-signed) + ca.crt", "/tmp/c/hmi.crt", "/tmp/c/hmi.key")
+
+Note: under TLS 1.3 the client-side handshake returns before the server has validated the client
+certificate, so rejection shows up on the first read (EOF / alert) rather than inside wrap_socket().
+ACCEPTED = session stays open after the handshake; REJECTED = server closes it immediately.
+
+Output:
+--- a) no client certificate
+handshake completed: TLSv1.3 TLS_AES_256_GCM_SHA384; peer subject=((('organizationName', 'CPS Lab'),), (('commonName', 'plc'),))
+post-handshake recv -> b''
+RESULT: REJECTED (server closed after handshake)
+--- b) rogue.crt/rogue.key (self-signed, not CA-signed)
+handshake completed: TLSv1.3 TLS_AES_256_GCM_SHA384; peer subject=((('organizationName', 'CPS Lab'),), (('commonName', 'plc'),))
+post-handshake recv -> b''
+RESULT: REJECTED (server closed after handshake)
+--- c) hmi.crt/hmi.key (CA-signed) + ca.crt
+handshake completed: TLSv1.3 TLS_AES_256_GCM_SHA384; peer subject=((('organizationName', 'CPS Lab'),), (('commonName', 'plc'),))
+post-handshake recv -> timeout (session stays open, server waits for a request)
+RESULT: ACCEPTED

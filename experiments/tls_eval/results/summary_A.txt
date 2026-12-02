@@ -1,0 +1,46 @@
+ Container plc Running 
+ Container hmi Recreate 
+ Container hmi Recreated 
+ Container hmi Starting 
+ Container hmi Started 
+HMI mode requested: SECURE=0
+== detector after baseline phase ==
+[detector] Baseline learned: 172.30.0.10 -> 5a:59:a7:57:80:99
+[detector] Baseline learned: 172.30.0.20 -> a6:83:26:42:33:8e
+[detector] Monitoring ARP traffic and PLC registers...
+attack start at +35s
+SIGINT -> 855 python3 -u /scripts/modbus_mitm.py 
+SIGINT -> 848 python3 -u /scripts/arp_poison.py 
+attack stop at +81s
+SIGINT -> 218 python3 -u /scripts/detector.py 
+== attacker-side packet counts ==
+window=base HMI->PLC dport=502 packets_seen_at_attacker=0 with_payload=0
+window=base HMI->PLC dport=802 packets_seen_at_attacker=0 with_payload=0
+window=atk HMI->PLC dport=502 packets_seen_at_attacker=220 with_payload=132
+window=atk HMI->PLC dport=802 packets_seen_at_attacker=0 with_payload=0
+== cleanup checks ==
+-P FORWARD ACCEPT
+172.30.0.1 dev eth0 lladdr e6:6f:ca:e4:b0:e4 STALE 
+172.30.0.30 dev eth0 lladdr be:8c:d8:98:1a:1e STALE 
+172.30.0.20      0x1         0x2         a6:83:26:42:33:8e     *        eth0
+172.30.0.10      0x1         0x2         5a:59:a7:57:80:99     *        eth0
+attacker MAC: d6:fa:41:35:13:1f
+== HMI errors ==
+0
+== detector summary ==
+[detector] Baseline learned: 172.30.0.10 -> 5a:59:a7:57:80:99
+[detector] Baseline learned: 172.30.0.20 -> a6:83:26:42:33:8e
+[detector] Monitoring ARP traffic and PLC registers...
+ARP alerts: 46
+PROCESS alerts: 57
+MODBUS alerts: 0
+[ALERT][ARP] 172.30.0.20 MAC changed a6:83:26:42:33:8e -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed 5a:59:a7:57:80:99 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 102
+[ALERT][PROCESS] tank overflow: 226
+[ALERT][PROCESS] tank overflow: 226
+== tank ==
+54 58 54 50 54 58 54 50 54 58 54 50 54 58 54 50 54 58 54 50 54 58 54 50 54 58 54 50 54 58 54 50 54 58 62 66 70 74 78 82 86 90 94 98 102 106 110 114 118 122 126 130 134 138 142 146 150 154 158 162 166 170 174 178 182 186 190 194 198 202 206 210 214 218 222 226 230 234 230 226 230 234 230 226 230 234 230 226 230 234 230 226 230 234 230 226 230 234 230 226 
+[+] done — caches healed, link restored.
+rewrites=11
+[mitm] Stopped and removed iptables rule.

@@ -1,0 +1,105 @@
+[detector] Baseline learned: 172.30.0.10 -> d2:d0:73:ec:97:89
+[detector] Baseline learned: 172.30.0.20 -> 5e:3e:c5:07:cb:a9
+[detector] Monitoring ARP traffic and PLC registers...
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 102
+[ALERT][PROCESS] tank overflow: 106
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 110
+[ALERT][PROCESS] tank overflow: 114
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 118
+[ALERT][PROCESS] tank overflow: 122
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 126
+[ALERT][PROCESS] tank overflow: 130
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 134
+[ALERT][PROCESS] tank overflow: 138
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 142
+[ALERT][PROCESS] tank overflow: 146
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 150
+[ALERT][PROCESS] tank overflow: 154
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 158
+[ALERT][PROCESS] tank overflow: 162
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 166
+[ALERT][PROCESS] tank overflow: 170
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 174
+[ALERT][PROCESS] tank overflow: 178
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 182
+[ALERT][PROCESS] tank overflow: 186
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 190
+[ALERT][PROCESS] tank overflow: 194
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 198
+[ALERT][PROCESS] tank overflow: 202
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 206
+[ALERT][PROCESS] tank overflow: 210
+[ALERT][PROCESS] tank overflow: 214
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 218
+[ALERT][PROCESS] tank overflow: 222
+[ALERT][ARP] 172.30.0.20 MAC changed 5e:3e:c5:07:cb:a9 -> d6:fa:41:35:13:1f
+[ALERT][ARP] 172.30.0.10 MAC changed d2:d0:73:ec:97:89 -> d6:fa:41:35:13:1f
+[ALERT][PROCESS] tank overflow: 226
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 234
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 226
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 234
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 226
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 234
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 226
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 234
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 226
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 234
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 226
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 234
+[ALERT][PROCESS] tank overflow: 230
+[ALERT][PROCESS] tank overflow: 226
