@@ -29,6 +29,12 @@ if (-not (& $dockerUp)) {
   if (-not (Wait-For "Docker engine" $dockerUp 90)) { Write-Host "Docker did not start. Open Docker Desktop and re-run." -ForegroundColor Red; exit 1 }
 }
 
+# 1b. Lab TLS certificates (keys are git-ignored) - generate on first run so compose can mount them
+if (-not (Test-Path "$proj\certs\plc.key")) {
+  Write-Host "Generating lab TLS certificates (first run only)..."
+  docker run --rm -v "${proj}\certs:/certs" -w /certs python:3.12-slim sh -c "pip install -q cryptography && python gen_certs.py" | Out-Null
+}
+
 # 2. Containers
 Write-Host "Bringing up containers (plc, hmi, attacker, monitor, dashboard)..."
 docker compose up -d | Out-Null
