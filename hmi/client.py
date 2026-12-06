@@ -4,6 +4,8 @@ Every ~2s: FC3-reads HR[0..3], then FC6-writes valve_cmd (HR[1], toggled 0/1)
 and setpoint (HR[3]). Logs each operation so `docker logs hmi` shows the
 baseline traffic a Wireshark/tcpdump capture should mirror.
 SECURE=1 switches to Modbus/TCP Security (mutual TLS) on :802.
+At runtime the file /tmp/secure_mode ("1"/"0", written by the dashboard)
+overrides SECURE; the HMI reconnects on the new transport within one cycle.
 """
 import os
 import socket
@@ -19,6 +21,21 @@ SECURE = os.environ.get("SECURE", "0") == "1"
 PLC_PORT = 802 if SECURE else 502
 CERT_DIR = "/certs"
 UNIT = 0 if SECURE else 1  # the TLS framer carries no unit id
+MODE_FILE = "/tmp/secure_mode"
+
+
+def wanted_secure() -> bool:
+    """Transport requested by the dashboard toggle; falls back to the SECURE env."""
+    try:
+        with open(MODE_FILE) as f:
+            return f.read().strip() == "1"
+    except OSError:
+        return os.environ.get("SECURE", "0") == "1"
+
+
+def set_transport(secure: bool) -> None:
+    global SECURE, PLC_PORT, UNIT
+    SECURE, PLC_PORT, UNIT = secure, (802 if secure else 502), (0 if secure else 1)
 
 
 def ts() -> str:
@@ -74,6 +91,7 @@ def connect() -> ModbusTcpClient | TlsClient:
 
 
 def main() -> None:
+    set_transport(wanted_secure())
     client = connect()
     valve = 0
     try:
@@ -101,6 +119,12 @@ def main() -> None:
             print(f"[{ts()}] WRITE valve_cmd<-{valve} setpoint<-80", flush=True)
 
             time.sleep(2)
+            if wanted_secure() != SECURE:
+                set_transport(not SECURE)
+                mode = "mutual TLS :802" if SECURE else "plain Modbus :502"
+                print(f"[{ts()}] HMI switching transport -> {mode}", flush=True)
+                client.close()
+                client = connect()
     finally:
         client.close()
 

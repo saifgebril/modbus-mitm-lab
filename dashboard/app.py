@@ -265,6 +265,7 @@ class Lab:
         self.detector_available = False
         self.mode: str | None = None
         self.demo_step = -1
+        self.secure = False  # HMI transport: False = plain Modbus :502, True = mutual TLS :802
         self.tank_wanted = True
         self.tank_proc: subprocess.Popen | None = None
         self.pcap_container = None
@@ -450,8 +451,8 @@ class Lab:
 
     # ---------- attack ----------
     def phase(self) -> str:
-        if self.arp_poison.running and self.mitm.running:
-            return "TAMPERING"
+        if self.arp_poison.running and self.mitm.running and not self.secure:
+            return "TAMPERING"  # under mutual TLS the rewriter is on-path but cannot alter anything
         if self.arp_poison.running:
             return "POISONED"
         return "NORMAL"
@@ -596,6 +597,20 @@ class Lab:
         self.demo_step = step
         hub.log("SYSTEM", f"demo step {step}: {DEMO_STEPS[step]}")
 
+    # ---------- mitigation toggle (HMI transport) ----------
+    def set_transport(self, secure: bool) -> None:
+        """Flip the HMI between plain Modbus (:502) and mutual TLS (:802) at runtime.
+        The HMI client polls /tmp/secure_mode each cycle and reconnects; the tank is
+        reset so the effect of the mitigation is visible from a clean baseline."""
+        out = exec_text("hmi", f"echo {1 if secure else 0} > /tmp/secure_mode")
+        if out.startswith("__error__"):
+            raise RuntimeError("HMI container not reachable")
+        with self.lock:
+            self.secure = secure
+        self._reset_counters()
+        self.tank("reset")
+        hub.log("SYSTEM", "transport -> " + ("mutual TLS :802 (Modbus/TCP Security)" if secure else "plain Modbus :502"))
+
     def demo_reset(self) -> None:
         if self.arp_poison.running or self.mitm.running:
             self.attack_stop()
@@ -624,6 +639,7 @@ class Lab:
                 "macs": dict(self.macs),
                 "counters": {"rewrites": self.rewrites, "alerts": dict(self.alert_counts)},
                 "demo_step": self.demo_step,
+                "transport": {"secure": self.secure},
             }
 
 
@@ -769,6 +785,12 @@ def api_demo_step():
     return ok()
 
 
+@app.post("/api/transport")
+def api_transport():
+    lab.set_transport(bool((request.get_json(silent=True) or {}).get("secure", False)))
+    return ok()
+
+
 @app.post("/api/demo/reset")
 def api_demo_reset():
     lab.demo_reset()
@@ -777,6 +799,7 @@ def api_demo_reset():
 
 def main() -> None:
     cleanup_attacker()
+    lab.secure = exec_text("hmi", "cat /tmp/secure_mode 2>/dev/null").strip() == "1"
     for target, args in ((lab.follow_logs, ("hmi", "HMI")), (lab.follow_logs, ("plc", "PLC")),
                          (lab.poll_plc, ()), (lab.refresh_lab, ()), (lab.broadcast_state, ())):
         threading.Thread(target=target, args=args, daemon=True).start()

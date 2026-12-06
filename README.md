@@ -39,6 +39,11 @@ This starts Docker (if needed), brings up the five containers, and opens the
 Stop the lab with `.\stop_lab.ps1` (add `-Down` to remove the containers).
 
 ### Secure mode (the TLS mitigation)
+In the dashboard, flip **Mitigation: mutual TLS** (Attack scenarios panel). The HMI
+reconnects on port 802 within one cycle and the tank is reset; run the demo again to
+see the same attack produce 0 rewrites while the ARP poisoning still works.
+
+From the command line instead:
 ```powershell
 $env:SECURE=1; docker compose up -d hmi   # HMI talks Modbus over mutual TLS (port 802)
 $env:SECURE=0; docker compose up -d hmi   # back to plain Modbus (port 502)
@@ -59,7 +64,7 @@ dashboard/    the control-room GUI (Flask backend + static frontend)
 certs/        lab certificate authority + certs (keys are git-ignored)
 experiments/  the TLS mitigation evaluation and its results
 evidence/     captured run logs and figures
-paper/        the technical paper (PAPER.md / PAPER.docx) and figures
+PAPER.*       the technical paper (md / docx / pdf), figures in figures/
 slides/       presentation handout
 docker-compose.yml, start_lab.ps1, stop_lab.ps1
 ```
