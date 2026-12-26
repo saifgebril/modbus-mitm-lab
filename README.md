@@ -10,7 +10,7 @@ Everything runs in Docker on an isolated bridge network. **Authorized university
 lab only — never run this against a real network or device.**
 
 ## Team
-- **Saif** — lab environment, integration, testing, mitigation evaluation.
+- **Saif** — team lead. Lab environment, integration, fixes to the attack code, full attack runs, testing, mitigation evaluation.
 - **Yassin** — ARP-spoofing attack (`attacker/scripts/arp_poison.py`).
 - **Ali** — in-flight manipulation and tank simulation (`modbus_mitm.py`, `tank_sim.py`) and detection (`monitor/scripts/detector.py`).
 
